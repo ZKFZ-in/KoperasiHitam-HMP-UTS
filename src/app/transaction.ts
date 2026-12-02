@@ -11,6 +11,37 @@ export interface Transaksi {
   total: number;
 }
 
+export interface Pelanggan {
+  id: number;
+  nama: string;
+  noTelepon: string;
+  email?: string | null;
+  alamat?: string | null;
+}
+
+export interface ProdukRingkas {
+  id: number;
+  nama: string;
+  kategori?: string | null;
+  gambar?: string | null;
+}
+
+export interface ItemTransaksi {
+  produk: ProdukRingkas;
+  jumlah: number;
+  hargaSatuan: number;
+  subtotal: number;
+}
+
+export interface TransaksiDetail {
+  id: number;
+  tanggal: string;
+  metodePembayaran: string;
+  total: number;
+  pelanggan: Pelanggan;
+  items: ItemTransaksi[];
+}
+
 export interface HasilTransaksiBaru {
   result: string;
   transaksi: Transaksi;
@@ -32,6 +63,10 @@ export class TransactionService {
     return this.http.get<Transaksi>(`${this.api}/transaksi_detail.php?id=${id}`);
   }
 
+  getTransaksiDetail(id: number): Observable<TransaksiDetail> {
+    return this.http.get<TransaksiDetail>(`${this.api}/transaksi_nested.php?id=` + id);
+  }
+    
   // Yang dikirim hanya id produk dan jumlah. Total, stok, dan harga dihitung oleh server.
   addTransaction(items: CartItem[]): Observable<HasilTransaksiBaru> {
     const body = {

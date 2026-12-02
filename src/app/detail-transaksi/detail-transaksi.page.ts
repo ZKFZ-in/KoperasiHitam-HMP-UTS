@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { UiService } from '../uiloading';
 import { ActivatedRoute } from '@angular/router';
-import { TransactionService, Transaksi } from '../transaction';
+import { TransactionService, TransaksiDetail } from '../transaction';
 
 @Component({
   selector: 'app-detail-transaksi',
@@ -10,7 +10,7 @@ import { TransactionService, Transaksi } from '../transaction';
   standalone: false,
 })
 export class DetailTransaksiPage implements OnInit {
-  selectedTransaksi: Transaksi | undefined;
+  selectedTransaksi: TransaksiDetail | undefined;
 
   constructor(
     private route: ActivatedRoute,
@@ -23,7 +23,7 @@ export class DetailTransaksiPage implements OnInit {
     this.route.paramMap.subscribe(params => {
       const id = Number(params.get('id'));
       this.ui.tampilLoading();
-      this.transactionService.getTransaksiById(id)
+      this.transactionService.getTransaksiDetail(id)
         .subscribe({
           next: (data) => {
             this.selectedTransaksi = data;
