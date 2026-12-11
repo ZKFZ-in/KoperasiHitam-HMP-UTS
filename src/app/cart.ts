@@ -16,6 +16,8 @@ export interface HasilCheckout {
   transaksi?: Transaksi;
 }
 
+const KUNCI_KERANJANG = 'keranjang_belum_checkout';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -25,47 +27,54 @@ export class CartService {
   constructor(
     private transactionService: TransactionService,
     private ui: UiService
-  ) { }
+  ) {
+    this.muatDariStorage();
+  }
 
   getCart(): CartItem[] {
     return this.items;
   }
-  
+
   addToCart(produk: Produk, qty: number = 1) {
     const existingIndex = this.items.findIndex(item => item.produk.id === produk.id);
     if (existingIndex > -1) {
       const totalQty = this.items[existingIndex].jumlah + qty;
       this.items[existingIndex].jumlah = Math.min(totalQty, produk.stok);
     } else {
-      this.items.push({ 
-        produk: {...produk}, 
-        jumlah: Math.min(qty, produk.stok) 
+      this.items.push({
+        produk: { ...produk },
+        jumlah: Math.min(qty, produk.stok)
       });
     }
+    this.simpanKeStorage();
   }
-  
+
   updateQuantity(productId: number, delta: number) {
     const item = this.items.find(i => i.produk.id === productId);
     if (item) {
       item.jumlah += delta;
       if (item.jumlah <= 0) {
         this.removeFromCart(productId);
+        return;        
       }
+      this.simpanKeStorage();
     }
   }
-  
+
   removeFromCart(productId: number) {
     this.items = this.items.filter(i => i.produk.id !== productId);
+    this.simpanKeStorage();
   }
- 
+
   getTotalPrice(): number {
     return this.items.reduce((total, item) => total + (item.produk.hargaJual * item.jumlah), 0);
   }
-  
+
   clearCart() {
     this.items = [];
+    this.simpanKeStorage();
   }
-    
+
   // Pemeriksaan stok, pengurangan stok, dan penyimpanan transaksi sekarang dilakukan server.
   // Error (stok kurang, offline, dll) diubah menjadi HasilCheckout supaya halaman tinggal menampilkannya.
   checkout(): Observable<HasilCheckout> {
@@ -80,5 +89,24 @@ export class CartService {
       }),
       catchError(err => of({ berhasil: false, pesan: this.ui.pesanError(err) } as HasilCheckout))
     );
+  }
+
+  private simpanKeStorage() {
+    try {
+      localStorage.setItem(KUNCI_KERANJANG, JSON.stringify(this.items));
+    } catch { }
+  }
+
+  private muatDariStorage() {
+    try {
+      const teks = localStorage.getItem(KUNCI_KERANJANG);
+      if (!teks) { return; }
+      const data = JSON.parse(teks);
+      if (Array.isArray(data)) {
+        this.items = data.filter(i => i && i.produk && typeof i.produk.id === 'number' && typeof i.jumlah === 'number');
+      }
+    } catch {
+      this.items = [];
+    }
   }
 }
