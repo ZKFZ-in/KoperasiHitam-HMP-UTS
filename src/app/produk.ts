@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 export interface Produk {
     id: number;
@@ -46,9 +46,16 @@ export class ProdukService {
     updateProduk(id: number, data: Produk): Observable<HasilSimpan> {
         return this.http.post<HasilSimpan>(`${this.api}/produk_ubah.php`, { ...data, id });
     }
+    uploadImage(p_name: string, p_base64: string): Observable<any> {
+        const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+        const body = new URLSearchParams();
+        body.set('name', p_name.toString());
+        body.set('base64', p_base64.toString());
+        return this.http.post(`${this.api}/upload_image.php`, body.toString(), { headers });
+    }
 }
 
-// Pengganti getProdukTerlaris() lama: dihitung dari daftar yang sudah diambil dari API
+
 export function getProdukTerlaris(daftar: Produk[]): string {
     if (daftar.length === 0) {
         return 'Belum ada produk';
@@ -61,3 +68,4 @@ export function getProdukTerlaris(daftar: Produk[]): string {
     }
     return terlaris.nama;
 }
+

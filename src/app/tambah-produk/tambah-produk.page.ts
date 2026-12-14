@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Produk, ProdukService } from '../produk';
 import { UiService } from '../uiloading';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-tambah-produk',
@@ -25,12 +27,15 @@ export class TambahProdukPage {
   errorHargaBeli: string = '';
   errorHargaJual: string = '';
   errorStok: string = '';
+  base64: any = '';
+  imageType: String = 'URL';
 
   constructor(
     private produkService: ProdukService,
     private router: Router,
-    private ui: UiService
-  ) {}
+    private ui: UiService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   validasiNama() {
     if (!this.produkInput.nama || this.produkInput.nama.trim() === '') {
@@ -77,7 +82,7 @@ export class TambahProdukPage {
     this.validasiStok();
 
     if (this.errorNama !== '' || this.errorHargaBeli !== '' ||
-        this.errorHargaJual !== '' || this.errorStok !== '') {
+      this.errorHargaJual !== '' || this.errorStok !== '') {
       return false;
     } else {
       return true;
@@ -89,17 +94,61 @@ export class TambahProdukPage {
       return;
     }
 
-    this.ui.tampilLoading('Menyimpan produk...');
-    this.produkService.addProduk(this.produkInput)
-      .subscribe({
-        next: () => {
-          this.ui.sembunyiLoading();
-          this.router.navigate(['/produk']);
+    if (this.imageType === 'Camera' && this.base64) {
+      const namaFile = 'produk_' + Date.now();
+      this.ui.tampilLoading('Mengunggah foto...');
+      this.produkService.uploadImage(namaFile, this.base64).subscribe({
+        next: (res: any) => {
+          if (res.result === 'success') {
+            this.produkInput.gambar = environment.apiUrl + '/images/' + namaFile + '.png';
+            this.kirimProduk();
+          } else {
+            this.ui.sembunyiLoading();
+            this.ui.tampilPesan('Foto gagal diunggah.');
+          }
         },
         error: (err) => {
           this.ui.sembunyiLoading();
           this.ui.tampilError(err);
         }
       });
+    } else {
+      this.ui.tampilLoading('Menyimpan produk...');
+      this.kirimProduk();
+    }
+  }
+  async captureImage() {
+    try {
+      const image = await Camera.getPhoto({
+        quality: 50,
+        resultType: CameraResultType.Base64,
+        source: CameraSource.Camera,
+      });
+      this.base64 = 'data:image/png;base64,' + image.base64String;
+      this.cdr.markForCheck();
+    } catch (e: any) {
+      const pesan = String(e?.message || e || '').toLowerCase();
+      if (pesan.includes('cancel')) {
+        return;
+      }
+      if (pesan.includes('denied') || pesan.includes('permission') || e?.name === 'NotAllowedError') {
+        this.ui.tampilPesan('Izin kamera ditolak. Aktifkan izin kamera di pengaturan browser atau perangkat, lalu coba lagi.');
+      } else {
+        this.ui.tampilPesan('Kamera tidak dapat dibuka.');
+      }
+    }
+  }
+
+  kirimProduk() {
+    this.produkService.addProduk(this.produkInput).subscribe({
+      next: () => {
+        this.ui.sembunyiLoading();
+        this.router.navigate(['/produk']);
+      },
+      error: (err) => {
+        this.ui.sembunyiLoading();
+        this.ui.tampilError(err);
+      }
+    });
   }
 }

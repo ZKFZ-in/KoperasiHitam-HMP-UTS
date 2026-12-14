@@ -37,6 +37,15 @@ export class UiService {
     }
   }
 
+  async tampilPesan(pesan: string) {
+    const toast = await this.toastCtrl.create({
+      message: pesan,
+      duration: 4000,
+      position: 'bottom'
+    });
+    await toast.present();
+  }
+
   pesanError(err: any): string {
     if (err instanceof HttpErrorResponse) {
       if (err.status === 0) {
