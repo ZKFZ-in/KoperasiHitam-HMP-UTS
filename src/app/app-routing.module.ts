@@ -62,7 +62,11 @@ const routes: Routes = [
   {
     path: 'login',
     loadChildren: () => import('./login/login.module').then( m => m.LoginPageModule)
+  },  {
+    path: 'lokasi',
+    loadChildren: () => import('./lokasi/lokasi.module').then( m => m.LokasiPageModule)
   }
+
 
 ];
 

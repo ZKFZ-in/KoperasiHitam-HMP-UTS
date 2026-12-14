@@ -1,5 +1,5 @@
 <ion-app [class.dark]="theme.isDarkMode">
-  
+
   <ion-menu auto-hide="true" contentId="main-content">
     <ion-header>
       <ion-toolbar color="primary">
@@ -26,6 +26,13 @@
           <ion-item class="background ion-margin-bottom" lines="none" routerLink="/settings">
             <ion-icon name="settings-outline" slot="start"></ion-icon>
             <ion-label>Settings</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle>
+          <ion-item class="background ion-margin-bottom" lines="none" routerLink="/lokasi">
+            <ion-icon name="location-outline" slot="start"></ion-icon>
+            <ion-label>Lokasi Cabang</ion-label>
           </ion-item>
         </ion-menu-toggle>
 
