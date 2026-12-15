@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, from, of } from 'rxjs';
 import { environment } from '../environments/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { catchError, tap } from 'rxjs/operators';
+import { DexieService } from './dexie';
 
 export interface Produk {
     id: number;
@@ -26,17 +28,39 @@ export interface HasilSimpan {
 export class ProdukService {
     private readonly api = environment.apiUrl;
 
-    constructor(private http: HttpClient) { }
+    constructor(
+        private http: HttpClient,
+        private dexieService: DexieService
+    ) { }
 
-    // POIN 6 (IndexedDB): sisipkan cache di sini, dan hanya di sini.
-    //   tap(data => simpan ke IndexedDB)  -> saat API berhasil
-    //   catchError(() => ambil dari IndexedDB) -> saat offline
     getProduk(): Observable<Produk[]> {
-        return this.http.get<Produk[]>(`${this.api}/produk.php`);
+        return this.http.get<Produk[]>(`${this.api}/produk.php`).pipe(
+            tap((data) => {
+                if (data && Array.isArray(data)) {
+                    this.dexieService.simpanDaftarProduk(data);
+                }
+            }),
+            catchError((err) => {
+                console.warn('Gagal koneksi API/Offline. Membaca data dari IndexedDB...', err);
+                return from(this.dexieService.ambilDaftarProduk());
+            })
+        );
     }
 
     getProdukById(id: number): Observable<Produk> {
-        return this.http.get<Produk>(`${this.api}/produk_detail.php?id=${id}`);
+        return this.http.get<Produk>(`${this.api}/produk_detail.php?id=${id}`).pipe(
+            catchError((err) => {
+                console.warn('Offline: Mengambil detail produk dari IndexedDB...');
+                return from(
+                    this.dexieService.ambilProdukById(id).then(item => {
+                        if (!item) {
+                            throw err;
+                        }
+                        return item;
+                    })
+                );
+            })
+        );
     }
 
     addProduk(data: Produk): Observable<HasilSimpan> {
@@ -46,6 +70,7 @@ export class ProdukService {
     updateProduk(id: number, data: Produk): Observable<HasilSimpan> {
         return this.http.post<HasilSimpan>(`${this.api}/produk_ubah.php`, { ...data, id });
     }
+
     uploadImage(p_name: string, p_base64: string): Observable<any> {
         const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
         const body = new URLSearchParams();
@@ -54,7 +79,6 @@ export class ProdukService {
         return this.http.post(`${this.api}/upload_image.php`, body.toString(), { headers });
     }
 }
-
 
 export function getProdukTerlaris(daftar: Produk[]): string {
     if (daftar.length === 0) {
@@ -68,4 +92,3 @@ export function getProdukTerlaris(daftar: Produk[]): string {
     }
     return terlaris.nama;
 }
-
