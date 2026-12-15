@@ -12,4 +12,18 @@
     </ion-toolbar>
   </ion-header>
   <div id="map"></div>
+  <ion-list lines="full">
+    <ion-list-header>
+      <ion-label>Daftar Cabang Toko Makmur Jaya (Klik untuk fokus peta)</ion-label>
+    </ion-list-header>
+
+    <ion-item button detail="false" *ngFor="let c of cabang; let i = index" (click)="fokusKe(i)">
+      <ion-icon name="storefront-outline" slot="start" color="success"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <h2><b>{{ c.nama }}</b></h2>
+        <p>{{ c.alamat }}</p>
+        <small>Buka: {{ c.jam }}</small>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

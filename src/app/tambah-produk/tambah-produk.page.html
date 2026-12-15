@@ -33,10 +33,7 @@
   </ion-item>
   <ion-note color="danger" *ngIf="errorStok !== ''">{{ errorStok }}</ion-note>
 
-  <ion-item>
-    <ion-input label="URL Gambar (Opsional)" labelPlacement="floating" type="text"
-      [(ngModel)]="produkInput.gambar"></ion-input>
-  </ion-item>
+  <ion-label>Jenis Input Gambar</ion-label>
 
   <ion-item>
     <ion-radio-group [(ngModel)]="imageType">
@@ -50,7 +47,7 @@
     <ion-img *ngIf="base64" [src]="base64" />
   </ion-item>
 
-  <ion-item *ngIf="imageType == 'URL'">
+  <ion-item *ngIf="imageType == 'url'">
     <ion-input label="URL Gambar (Opsional)" labelPlacement="floating" type="text"
       [(ngModel)]="produkInput.gambar"></ion-input>
   </ion-item>

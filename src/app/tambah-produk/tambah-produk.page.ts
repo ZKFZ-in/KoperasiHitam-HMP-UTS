@@ -28,7 +28,7 @@ export class TambahProdukPage {
   errorHargaJual: string = '';
   errorStok: string = '';
   base64: any = '';
-  imageType: String = 'URL';
+  imageType: String = 'url';
 
   constructor(
     private produkService: ProdukService,
@@ -94,7 +94,7 @@ export class TambahProdukPage {
       return;
     }
 
-    if (this.imageType === 'Camera' && this.base64) {
+    if (this.imageType === 'camera' && this.base64) {
       const namaFile = 'produk_' + Date.now();
       this.ui.tampilLoading('Mengunggah foto...');
       this.produkService.uploadImage(namaFile, this.base64).subscribe({
