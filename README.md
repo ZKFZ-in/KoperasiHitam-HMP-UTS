@@ -178,12 +178,16 @@ export const environment = {
 
 ---
 
-## Cara Build & Menjalankan sebagai PWA (Production)
-
-Service Worker Angular hanya aktif pada mode *production* (`!isDevMode()`):
-1. Jalankan perintah build production (sesuai materi Week 12):
+## Mode Production PWA (Wajib untuk uji Service Worker & Install App)
+1. Build aplikasi production:
    ```bash
-   ionic build --prod
+   npx ng build --configuration production
    ```
-2. Hasil kompilasi akan berada di dalam folder `www/`.
-3. Untuk menguji di server kelas: unggah seluruh isi folder `www/` melalui SFTP (`103.16.116.155`, user `pwa160424014`) ke `/var/www/html/pwa/pwa160424014/` (hapus `index.php` bawaan jika ada), lalu akses melalui `https://pwa160424014.ubaya.fun`.
+2. Hasil build berada di folder www/ (sudah dilengkapi ngsw-worker.js, manifest.webmanifest, offline.html, dan ikon aplikasi).
+3. Jalankan folder www/ melalui web server lokal (misal npx http-server www -p 8080 atau upload ke pwa160424058.ubaya.fun).
+
+Menguji Mode Offline & Auto-Sync saat Demo:
+1. Buka aplikasi di tab Produk saat online (data otomatis tersimpan ke IndexedDB SimobileDB).
+2. Buka DevTools (F12) -> tab Network -> ubah throttling menjadi Offline.
+3. Muat ulang / buka tab Produk: aplikasi tetap menampilkan daftar produk terakhir dari IndexedDB beserta banner pemberitahuan Mode Offline.
+4. Kembalikan Network ke No throttling (Online): aplikasi otomatis melakukan sinkronisasi ulang ke server dan menampilkan pesan sukses sinkronisasi.
