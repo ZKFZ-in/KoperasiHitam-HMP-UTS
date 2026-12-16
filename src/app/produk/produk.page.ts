@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { UiService } from '../uiloading';
 import { Produk, ProdukService } from '../produk';
 import {Animasi} from '../animasi';
@@ -10,11 +10,10 @@ import { CartService } from '../cart';
   styleUrls: ['./produk.page.scss'],
   standalone: false
 })
-export class ProdukPage implements OnInit {
+export class ProdukPage implements OnInit, OnDestroy {
   daftarProduk: Produk[] = [];
-
-
   kataKunci: string = '';
+  isOffline: boolean = !navigator.onLine;
 
   //kontrol ion-alert konfirmasi hapus
   isHapusAlertOpen = false;
@@ -28,10 +27,18 @@ export class ProdukPage implements OnInit {
     private cartService: CartService
   ) { }
 
-  // Data dimuat di ionViewWillEnter (dipanggil juga saat pertama kali masuk halaman)
-  ngOnInit() { }
+  ngOnInit() {
+    window.addEventListener('online', this.onOnline);
+    window.addEventListener('offline', this.onOffline);
+  }
+
+  ngOnDestroy() {
+    window.removeEventListener('online', this.onOnline);
+    window.removeEventListener('offline', this.onOffline);
+  }
 
   ionViewWillEnter() {
+    this.isOffline = !navigator.onLine;
     this.loadProduk();
   }
 
@@ -112,4 +119,17 @@ export class ProdukPage implements OnInit {
       item.nama.toLowerCase().includes(kunci)
     );
   }
+
+  private onOnline = () => {
+    this.isOffline = false;
+    this.cdr.markForCheck();
+    this.ui.tampilPesan('Koneksi internet kembali tersedia. Menyinkronkan data produk...');
+    this.loadProduk();
+  };
+
+  private onOffline = () => {
+    this.isOffline = true;
+    this.cdr.markForCheck();
+    this.ui.tampilPesan('Koneksi terputus. Menampilkan data produk dari cache IndexedDB.');
+  };
 }

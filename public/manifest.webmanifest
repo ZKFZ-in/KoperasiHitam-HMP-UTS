@@ -1,6 +1,8 @@
 {
   "name": "SIMOBILE Toko Makmur Jaya",
-  "short_name": "SIMOBILE Toko Makmur Jaya",
+  "short_name": "SIMOBILE",
+  "theme_color": "#3880ff",
+  "background_color": "#ffffff",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

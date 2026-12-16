@@ -1,6 +1,5 @@
 <ion-app [class.dark]="theme.isDarkMode">
-
-  <ion-menu auto-hide="true" contentId="main-content">
+  <ion-menu *ngIf="!isOfflineTotal" auto-hide="true" contentId="main-content">
     <ion-header>
       <ion-toolbar color="primary">
         <ion-title>Menu List</ion-title>
@@ -46,9 +45,9 @@
     </ion-content>
   </ion-menu>
 
-  <ion-router-outlet id="main-content"></ion-router-outlet>
+  <ion-router-outlet *ngIf="!isOfflineTotal" id="main-content"></ion-router-outlet>
 
-  <ion-tabs>
+  <ion-tabs *ngIf="!isOfflineTotal">
     <ion-tab-bar slot="bottom" *ngIf="!isLoginPage">
       <ion-tab-button tab="home" routerLink="/home">
         <ion-icon name="home-outline"></ion-icon>
@@ -71,4 +70,23 @@
       </ion-tab-button>
     </ion-tab-bar>
   </ion-tabs>
+
+  <!-- Halaman Fallback Sederhana Saat Offline Total -->
+  <ion-content *ngIf="isOfflineTotal" class="ion-padding ion-text-center">
+    <ion-card style="margin-top: 80px;">
+      <ion-card-header>
+        <ion-icon name="cloud-offline-outline" color="danger" style="font-size: 64px;"></ion-icon>
+        <ion-card-title>Anda Sedang Offline</ion-card-title>
+        <ion-card-subtitle>SIMOBILE - Toko Makmur Jaya</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Tidak ada koneksi internet dan belum ada data produk yang tersimpan di perangkat ini.</p>
+        <p>Nyalakan koneksi internet Anda, lalu tekan tombol di bawah.</p>
+        <ion-button expand="block" color="primary" class="ion-margin-top" (click)="cekKondisiOfflineTotal()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Coba Lagi
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
 </ion-app>

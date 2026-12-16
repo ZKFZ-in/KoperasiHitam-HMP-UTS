@@ -39,13 +39,19 @@
     </ion-toolbar>
   </ion-header>
 
+  <ion-item *ngIf="isOffline" color="warning" lines="none">
+    <ion-icon name="cloud-offline-outline" slot="start"></ion-icon>
+    <ion-label>Mode Offline: Menampilkan daftar produk terakhir</ion-label>
+    <ion-badge color="dark" slot="end">Cache</ion-badge>
+  </ion-item>
+
   <!-- Daftar Produk -->
   <ion-list lines="full">
     <ion-item *ngFor="let item of produkTerfilter">
 
       <!-- Gambar Produk di Ujung Kiri -->
       <ion-thumbnail slot="start" [routerLink]="['/detail-produk', item.id]">
-        <img [src]="item.gambar || 'https://via.placeholder.com/150'" [alt]="item.nama" style="border-radius: 8px; object-fit: cover;" />
+        <img [src]="item.gambar || 'assets/icon/favicon.png'" [alt]="item.nama" style="border-radius: 8px; object-fit: cover;" />
       </ion-thumbnail>
 
       <!-- Label Nama & Detail Produk -->
