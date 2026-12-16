@@ -24,7 +24,7 @@
       </ion-card-header>
     </ion-card>
 
-    <ion-card>
+    <ion-card *ngIf="selectedTransaksi.pelanggan">
       <ion-card-header>
         <ion-card-subtitle>Pelanggan</ion-card-subtitle>
         <ion-card-title>{{ selectedTransaksi.pelanggan.nama }}</ion-card-title>
@@ -33,6 +33,16 @@
         <p>Telepon: {{ selectedTransaksi.pelanggan.noTelepon }}</p>
         <p *ngIf="selectedTransaksi.pelanggan.email">Email: {{ selectedTransaksi.pelanggan.email }}</p>
         <p *ngIf="selectedTransaksi.pelanggan.alamat">Alamat: {{ selectedTransaksi.pelanggan.alamat }}</p>
+        <p>Pembayaran: {{ selectedTransaksi.metodePembayaran | titlecase }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="!selectedTransaksi.pelanggan">
+      <ion-card-header>
+        <ion-card-subtitle>Pelanggan</ion-card-subtitle>
+        <ion-card-title>Pelanggan Umum</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
         <p>Pembayaran: {{ selectedTransaksi.metodePembayaran | titlecase }}</p>
       </ion-card-content>
     </ion-card>

@@ -25,6 +25,10 @@ export class EditProfilePage {
 
   ngOnInit() {
     this.profileId = Number(this.route.snapshot.paramMap.get('id'));
+    const dataLama = this.profileService.getProfile().find(p => p.id === this.profileId);
+    if (dataLama) {
+      this.profileInput = { ...dataLama };
+    }
   }
 
   updateProfile()

@@ -15,12 +15,17 @@ export class ProfileService {
     private profile: Profile[] = [{
         id: 1,
         namaToko: 'Makmur Jaya',
-        alamat: 'Jl. Raya No 123, Surabaya',
+        alamat: 'Jl. Raya Kalirungkut No. 45, Surabaya',
         noTelepon: '08123456789',
-        jamOperasional: '24 Jam'
+        jamOperasional: '08.00 - 21.00'
     }];
 
-    constructor() { }
+    constructor() {
+        const storedValue = localStorage.getItem('profile_toko');
+        if (storedValue) {
+            this.profile = JSON.parse(storedValue);
+        }
+    }
 
     updateProfile(id: number, data: Profile) {
         for (let i = 0; i < this.profile.length; i++) {
@@ -32,10 +37,10 @@ export class ProfileService {
                 break;
             }
         }
+        localStorage.setItem('profile_toko', JSON.stringify(this.profile));
     }
 
     getProfile(): Profile[] {
         return this.profile;
     }
 }
-

@@ -23,6 +23,7 @@ export class LogoutPage implements OnInit {
   }
 
   prosesLogout() {
+    localStorage.removeItem('app_username');
     this.router.navigate(['/login']);
   }
 }

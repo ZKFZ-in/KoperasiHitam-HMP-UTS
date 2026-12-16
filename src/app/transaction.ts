@@ -38,7 +38,7 @@ export interface TransaksiDetail {
   tanggal: string;
   metodePembayaran: string;
   total: number;
-  pelanggan: Pelanggan;
+  pelanggan: Pelanggan | null;
   items: ItemTransaksi[];
 }
 

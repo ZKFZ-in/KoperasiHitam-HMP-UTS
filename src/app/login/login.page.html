@@ -5,11 +5,11 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <div class="center-container">
+  <div id="myLogin" class="center-container">
     <h2><b>Login sebagai :</b></h2>
 
     <ion-button 
-      routerLink="/home" 
+      (click)="prosesLogin()"
       color="primary" 
       size="large" 
       class="ion-margin-top btn-login">
