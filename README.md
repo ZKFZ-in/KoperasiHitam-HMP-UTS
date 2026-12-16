@@ -131,3 +131,59 @@ src/
 4. Buka browser dan akses alamat: `http://localhost:8100`
 
 ---
+
+## Pengembangan Fitur UAS
+
+1. **Integrasi REST API (PHP & MySQL)**: Seluruh data produk dan transaksi dikonsumsi dari web service PHP & MySQL dengan indikator loading (`LoadingController`) dan pesan error (`ToastController`).
+2. **Penanganan Nested JSON**: Endpoint `transaksi_nested.php?id={id}` mengembalikan struktur JSON bersarang (detail transaksi, objek `pelanggan`, dan array `items` berisi objek `produk`) yang dipetakan ke interface TypeScript `TransaksiDetail`.
+3. **CRUD Produk via API**: Tambah, ubah, dan hapus produk langsung tersimpan ke database MySQL di server.
+4. **Local Storage**: Menyimpan preferensi tema gelap/terang (`pref_dark_mode`), keranjang yang belum checkout (`keranjang_belum_checkout`), sesi login kasir (`app_username`), dan profil toko (`profile_toko`).
+5. **Camera Handling**: Mengambil foto produk baru langsung dari kamera menggunakan `@capacitor/camera` & `@ionic/pwa-elements`, mengunggah Base64 ke server (`upload_image.php`), serta menangani penolakan izin akses kamera.
+6. **Mode Offline dengan IndexedDB (Dexie.js)**: Menyimpan cache daftar produk ke IndexedDB (`SimobileDatabase`) saat online, menampilkannya saat internet terputus, dan melakukan sinkronisasi otomatis ketika koneksi internet kembali menyala.
+7. **Progressive Web App (PWA)**: Mendukung instalasi ke Home Screen (`manifest.webmanifest`, custom app icons, splash screen, `@angular/service-worker`) beserta halaman fallback saat dibuka dalam keadaan offline total.
+8. **Peta Cabang dengan Leaflet**: Menampilkan 3 lokasi cabang Toko Makmur Jaya secara interaktif beserta popup informasi nama cabang, alamat, dan jam operasional.
+
+---
+
+## Konfigurasi Backend & Endpoint API
+
+Backend menggunakan **PHP & MySQL** yang di-hosting pada server kelas UBAYA (`ubaya.fun`).
+
+### Base URL Konfigurasi
+Dikonfigurasi pada `src/environments/environment.ts` dan `src/environments/environment.prod.ts`:
+```ts
+export const environment = {
+  production: true,
+  apiUrl: 'https://ubaya.fun/hybrid/160424014'
+};
+```
+
+### Kredensial & Setup Backend (Server Kelas)
+- **Host SFTP**: `103.16.116.155` (Port `22`)
+- **Direktori API**: `/var/www/html/hybrid/160424014/` (pastikan terdapat folder `images/` dengan permission `chmod 777` untuk penyimpanan foto kamera)
+- **Database MySQL**: `hybrid_160424014` pada `localhost` (`http://ubaya.cloud/phpmyadmin`)
+
+### Daftar Endpoint REST API
+| Endpoint | Method | Fungsi |
+| :--- | :---: | :--- |
+| `/produk.php` | `GET` | Mengambil seluruh daftar produk |
+| `/produk_detail.php?id={id}` | `GET` | Mengambil detail satu produk berdasarkan ID |
+| `/produk_tambah.php` | `POST` | Menambahkan produk baru ke database |
+| `/produk_ubah.php` | `POST` | Mengubah data produk di database |
+| `/produk_hapus.php` | `POST` | Menghapus produk dari database (`x-www-form-urlencoded`) |
+| `/upload_image.php` | `POST` | Mengunggah foto Base64 dari kamera ke folder `/images/` |
+| `/transaksi.php` | `GET` | Mengambil daftar riwayat transaksi |
+| `/transaksi_nested.php?id={id}` | `GET` | Mengambil detail transaksi (Nested JSON: pelanggan + array item produk) |
+| `/transaksi_baru.php` | `POST` | Menyimpan transaksi checkout baru & mengurangi stok produk di server |
+
+---
+
+## Cara Build & Menjalankan sebagai PWA (Production)
+
+Service Worker Angular hanya aktif pada mode *production* (`!isDevMode()`):
+1. Jalankan perintah build production (sesuai materi Week 12):
+   ```bash
+   ionic build --prod
+   ```
+2. Hasil kompilasi akan berada di dalam folder `www/`.
+3. Untuk menguji di server kelas: unggah seluruh isi folder `www/` melalui SFTP (`103.16.116.155`, user `pwa160424014`) ke `/var/www/html/pwa/pwa160424014/` (hapus `index.php` bawaan jika ada), lalu akses melalui `https://pwa160424014.ubaya.fun`.
