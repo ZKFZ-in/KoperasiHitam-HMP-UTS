@@ -1,7 +1,6 @@
 import { Component,  ChangeDetectorRef, ViewChild } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import * as  L from 'leaflet';
-import { interval, Subscription } from 'rxjs';
 
 export interface Cabang {
   nama: string;
@@ -21,11 +20,6 @@ export class LokasiPage{
   @ViewChild(IonContent) content!: IonContent;
 
   constructor(private cdr: ChangeDetectorRef) { }
-  lat: number = 0;
-  lon: number = 0
-
-  timerSubscription: Subscription | undefined;
-  isInit = false;
 
   private markers: L.Marker[] = [];
 
@@ -63,7 +57,6 @@ export class LokasiPage{
       iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [0, -36]
     });
 
-    // Marker disimpan ke this.markers supaya fokusKe() bisa membuka popup-nya.
     this.markers = this.cabang.map(c =>
       L.marker([c.lat, c.lon], { icon })
         .addTo(this.map!)
