@@ -62,6 +62,12 @@
         <ion-icon name="create-outline" slot="start"></ion-icon>
         Edit
       </ion-button>
+
+      <!-- Tombol Hapus Produk -->
+      <ion-button slot="end" fill="solid" color="danger" (click)="bukaKonfirmasiHapus(item)">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Hapus
+      </ion-button>
     </ion-item>
   </ion-list>
 
@@ -70,4 +76,13 @@
     <ion-icon name="search-outline" size="large"></ion-icon>
     <p>Produk "<b>{{ kataKunci }}</b>" tidak ditemukan.</p>
   </div>
+
+  <!-- Alert Konfirmasi Hapus Produk -->
+  <ion-alert
+    [isOpen]="isHapusAlertOpen"
+    header="Hapus Produk"
+    [message]="pesanHapus"
+    [buttons]="hapusButtons"
+    (didDismiss)="isHapusAlertOpen = false">
+  </ion-alert>
 </ion-content>

@@ -71,6 +71,13 @@ export class ProdukService {
         return this.http.post<HasilSimpan>(`${this.api}/produk_ubah.php`, { ...data, id });
     }
 
+    hapusProduk(id: number): Observable<HasilSimpan> {
+        return this.http.post<HasilSimpan>(`${this.api}/produk_hapus.php`, { id }).pipe(
+            // Hapus juga dari cache IndexedDB supaya tidak muncul lagi saat offline
+            tap(() => this.dexieService.hapusProduk(id))
+        );
+    }
+
     uploadImage(p_name: string, p_base64: string): Observable<any> {
         const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
         const body = new URLSearchParams();

@@ -19,7 +19,14 @@ export class DexieService extends Dexie {
   }
 
   async simpanDaftarProduk(daftar: Produk[]): Promise<void> {
-    await this.produkTable.bulkPut(daftar);
+    await this.transaction('rw', this.produkTable, async () => {
+      await this.produkTable.clear();
+      await this.produkTable.bulkPut(daftar);
+    });
+  }
+
+  async hapusProduk(id: number): Promise<void> {
+    await this.produkTable.delete(id);
   }
 
   async ambilDaftarProduk(): Promise<Produk[]> {
