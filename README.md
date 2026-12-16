@@ -1,193 +1,143 @@
 # SIMOBILE - Mobile Cashier Prototype for Toko Makmur Jaya
 
-**SIMOBILE** (Sistem Kasir Mobile) adalah aplikasi kasir berbasis mobile (*Point of Sale*) yang dirancang untuk mempermudah operasional dan pencatatan transaksi penjualan harian di **Toko Makmur Jaya**. Aplikasi ini dibangun menggunakan **Ionic Framework** dan **Angular**, mengusung arsitektur hybrid modern dengan performa tinggi dan tampilan antarmuka yang responsif.
+> **Proyek UAS Mata Kuliah Hybrid Mobile Programming**  
+> **Teknik Informatika - Universitas Surabaya (UBAYA)**
 
 ---
 
-## Fitur Utama
-- **Struktur Navigasi**:
-  - Menampilkan 4 tab yang akan mengarahkan ke masing masing page yaitu Dashboard, Produk, Transaksi, dan Profile
-  - Menampilkan 4 menu tambahan yang terdapat di Drawer/Slide yang akan mengarahkan ke page masing masing yaitu Dashboard, About App, Setting, dan Logout
+## 📌 Identitas Proyek & Kelompok
 
-- **Dashboard Ringkasan Penjualan**: 
-  - Menampilkan total nominal penjualan hari ini, jumlah jenis produk, dan produk terlaris.
-  - Melakukan refresh tampilan dashboard dengan menekan button refresh.
-
-- **Katalog & Manajemen Produk**:
-  - Menampilkan daftar produk lengkap dengan nama produk, stok sisa, harga beli, dan harga jual.
-  - Pencarian produk real time saat mengetik jenis produk tanpa perlu submit.
-  - Menampilkan gambar produk otomatis
-
-- **Detail Produk & Prompt Pembelian**:
-  - Menampilkan estimasi keuntungan per unit dan deskripsi produk.
-  - Indikator warna stok otomatis (stok tersedia / habis).
-  - *Alert Prompt* interaktif untuk memasukkan jumlah unit barang sebelum dimasukkan ke keranjang.
-
-- **Tambah & Edit Produk**:
-  - Menampilkan halaman untuk menambahkan produk, yang dimana perlu menuliskan nama produk, harga beli, harga jual, stok. Lalu untuk link gambar,kategori dan Deskripsi bisa dimasukkan tetapi tidak wajib atau optional.
-  - Menampilkan halaman untuk melakukan edit produk, mulai dari nama produk,harga beli, harga jual, stok, link gambar, deskripsi dan kategori.
-  - Terdapat validasi data yang diinput, seperti nama wajib diisi, harga berupa angka diatas 0, stok tidak negatif.
-
-- **Keranjang Belanja & Checkout**:
-  - Mengatur jumlah pesanan (+/-), menghapus item, dan kalkulasi subtotal/total secara otomatis.
-  - Validasi stok *real-time* saat penambahan item.
-  - Konfirmasi transaksi yang otomatis mengurangi stok produk di inventaris.
-
-- **Riwayat Transaksi & Pengurutan (Sorting)**:
-  - Menyimpan seluruh transaksi penjualan secara terstruktur.
-  - Fitur pengurutan (*Sorting*) berdasarkan: **Tanggal Terbaru**, **Tanggal Terlama**, **Total Termahal**, dan **Total Termurah**.
-
-- **Detail Transaksi (Route Parameter)**:
-  - Halaman khusus rincian transaksi berbasis navigasi URL (`/detail-transaksi/:id`).
-  - Menampilkan daftar barang yang dibeli, harga per unit, jumlah, dan total pembayaran.
-
-- **Dark Mode & Light Mode**:
-  - Fitur sakelar mode gelap/terang melalui `ion-toggle` di halaman setting yang    terintegrasi dengan `variables.scss` (`ion-app.dark`).
-
-- **Profile**:
-  - Menampilkan profile dari toko.
-
-- **Edit Profile**:
-  - Menampilkan halaman untuk melakukan perubahan dari profile toko.
-
-- **Animasi**:
-  - Icon refresh di button refresh pada halaman dashboard akan berputar saat ditekan.
-  - Setiap memasuki halaman Dashboard, Produk, Transaksi, Profile, Setting, About, Login dan Logout akan terdapat animasi **Fade In**.
-
-- **Login**:
-  - Menampilkan halaman login ke aplikasi.
-
-- **Logout**:
-  - Menampilkan button logout yang akan berpindah ke halaman login saat ditekan.
+- **Nama Aplikasi**: SIMOBILE (Sistem Kasir Mobile)
+- **Klien / Studi Kasus**: Toko Makmur Jaya (Bu Marni)
+- **Teknologi**: Ionic Framework, Angular (TypeScript, SCSS, HTML5), Dexie.js (IndexedDB), Leaflet Maps, Capacitor Camera, PWA
+- **Repository Git**: [KoperasiHitam-HMP-UTS](https://github.com/ZKFZ-in/KoperasiHitam-HMP-UTS)
+- **Tautan Live PWA**: [https://pwa160424014.ubaya.fun](https://pwa160424029.ubaya.fun)
 
 ---
 
-## Teknologi & Stack
+## 📖 Deskripsi Proyek
 
-- **Framework**: [Ionic Framework 9](https://ionicframework.com/)
-- **Frontend Core**: [Angular 22.0.1](https://angular.io/) (TypeScript, HTML5, SCSS)
-- **State Management**: Angular Services (`@Injectable({ providedIn: 'root' })`)
-- **Routing**: Angular Router with Route Parameters (`:id`)
-- **Icon Set**: Ionicons
+**SIMOBILE** adalah prototipe aplikasi kasir mobile (*Point of Sale*) berbasis **Ionic Framework** dan **Angular** yang dirancang khusus untuk memenuhi kebutuhan operasional harian Toko Makmur Jaya. Aplikasi ini mampu beroperasi secara *online* terhubung ke REST API server maupun secara *offline* memanfaatkan **IndexedDB (Dexie.js)** dan **Service Worker PWA**. SIMOBILE mempermudah pencatatan transaksi penjualan, pemantauan stok real-time, pengelolaan katalog produk dengan foto kamera fisik, pengurutan riwayat transaksi, hingga pencarian lokasi cabang toko melalui peta interaktif **Leaflet Maps**.
 
 ---
 
-## Struktur Proyek
+## ✅ Pemenuhan Persyaratan Soal UAS & Fitur Utama
+
+| No | Fitur / Persyaratan UAS | Deskripsi Implementasi
+|---|---|---|
+| 1 | **Integrasi Web Service (REST API)** | Pengambilan dan pengiriman data terhubung langsung ke server backend PHP & MySQL (`ubaya.fun`) menggunakan `HttpClient` Angular.
+| 2 | **Penanganan Nested JSON** | Pengolahan struktur JSON bersarang (*nested JSON*) pada model `TransaksiDetail` yang memuat data objek pelanggan dan array item belanja (`ItemTransaksi[]`).
+| 3 | **CRUD Produk via API** | Pengelolaan katalog produk lengkap meliputi **Read** (`getProduk`), **Create** (`addProduk`), dan **Update** (`updateProduk`) yang tersinkronkan dengan server.
+| 4 | **Local Storage Persistence** | Menyimpan sesi data pengguna, preferensi mode gelap (`app_dark_mode`), isi keranjang yang belum checkout (`simobile_cart`), dan profil toko (`simobile_profile`) secara permanen di memori browser.
+| 5 | **Camera Handling (Capacitor Camera)** | Mengambil foto produk baru secara langsung menggunakan kamera perangkat via `@capacitor/camera`, mengonversi ke format `base64`, dan mengunggahnya ke server via `upload_image.php`.
+| 6 | **IndexedDB Offline Cache (Dexie.js)** | Implementasi penyimpanan data luring (*offline*) menggunakan **Dexie.js**. Data produk di-cache saat *online* via RxJS `tap()` dan otomatis dibaca saat *offline* via RxJS `catchError()`.
+| 7 | **Konversi ke PWA & Deployment** | Dilengkapi konfigurasi `manifest.webmanifest`, `ServiceWorker` Angular PWA (`ngsw-worker.js`), serta ter-deploy secara publik di server SFTP Ubaya (`pwa160424029.ubaya.fun`).
+| 8 | **Peta Cabang Toko (Leaflet Maps)** | Menampilkan peta interaktif lokasi cabang Toko Makmur Jaya beserta titik koordinat *marker* dan *popup* info cabang menggunakan library **Leaflet Maps**.
+| 9 | **Struktur Navigasi Shell** | Kombinasi **4 Tab Utama** (*Dashboard*, *Produk*, *Transaksi*, *Profile*) dan **Side Drawer Menu** (*Dashboard*, *Lokasi Cabang*, *Settings*, *About*, *Logout*) menggunakan `ion-menu-toggle`.
+| 10 | **Keranjang Belanja & Checkout** | Perhitungan subtotal & total belanja, batas maksimal pembelian sesuai stok (`Math.min`), pembaruan kuantitas (+/-), serta konfirmasi checkout yang otomatis mengurangi stok di server.
+| 11 | **Riwayat Transaksi & Sorting** | Menyimpan riwayat transaksi penjualan terstruktur dengan fitur **Sorting** (Tanggal Terbaru, Tanggal Terlama, Total Termahal, Total Termurah) dan rincian nota (`/detail-transaksi/:id`).
+| 12 | **Custom Theme & Dark Mode** | Palet warna tema custom di `variables.scss` & `global.scss` serta sakelar Mode Gelap/Terang (`ion-toggle`) yang terintegrasi dengan `[class.dark]` dan disimpan di `localStorage`.
+
+---
+
+## 📁 Struktur Proyek
 
 ```text
 src/
 ├── app/
-│   ├── home/                  # Halaman Dashboard & Ringkasan
-│   ├── produk/                # Halaman Katalog Produk
-│   ├── detail-produk/         # Halaman Detail Produk & Alert Prompt
-│   ├── keranjang/             # Halaman Keranjang & Konfirmasi Checkout
-│   ├── transaksi/             # Halaman Riwayat Transaksi & Sorting
-│   ├── detail-transaksi/      # Halaman Detail Rincian Transaksi (:id)
-│   ├── tambah-produk/         # Halaman Tambah Produk
-│   ├── edit-produk/           # Halaman Edit Produk
-│   ├── profil/                # Halaman Profile Toko
-│   ├── edit-profile/          # Halaman Edit Profile Toko
-│   ├── settings/              # Halaman Setting
-│   ├── about/                 # Halaman Penjelasan Aplikasi
-│   ├── logout/                # Halaman Logout
-│   ├── login/                 # Halaman Login
-│   ├── theme.ts               # Theme Service (Tema Aplikasi)
-│   ├── animasi.ts             # Animasi Service (Jenis Jenis Animasi)
-│   ├── profile.ts             # Profile Service (Profile Toko)
-│   ├── cart.ts                # Cart Service (Kelola Keranjang)
-│   ├── produk.ts              # Produk Service (Kelola Data & Stok Produk)
-│   └── transaction.ts         # Transaction Service (Kelola Riwayat Transaksi)
+│   ├── home/                  # Halaman Dashboard & Ringkasan Penjualan
+│   ├── produk/                # Halaman Katalog Produk & Searchbar Real-Time
+│   ├── detail-produk/         # Halaman Detail Produk & Alert Prompt Beli (:id)
+│   ├── keranjang/             # Halaman Keranjang Belanja & Checkout
+│   ├── transaksi/             # Halaman Riwayat Transaksi & Dropdown Sorting
+│   ├── detail-transaksi/      # Halaman Detail Rincian Nota Transaksi (:id)
+│   ├── tambah-produk/         # Halaman Form Tambah Produk + Camera Handling
+│   ├── edit-produk/           # Halaman Form Edit Produk (:id) + Update Foto
+│   ├── profil/                # Halaman Profile Toko Makmur Jaya
+│   ├── edit-profile/          # Halaman Edit Profile Toko (:id)
+│   ├── settings/              # Halaman Settings & Dark Mode Toggle
+│   ├── lokasi/                # Halaman Peta Interaktif Cabang Toko (Leaflet)
+│   ├── about/                 # Halaman Informasi Aplikasi & Pengembang
+│   ├── logout/                # Halaman Konfirmasi Logout
+│   ├── login/                 # Halaman Login Pengguna
+│   ├── dexie.service.ts       # Service Management IndexedDB (Dexie.js)
+│   ├── theme.ts               # Service Management Dark Mode (LocalStorage)
+│   ├── animasi.ts             # Service Management AnimationController
+│   ├── profile.ts             # Service Management Profile Toko (LocalStorage)
+│   ├── cart.ts                # Service Management Keranjang (LocalStorage)
+│   ├── produk.ts              # Service Management API Produk + Offline Cache
+│   └── transaction.ts         # Service Management API Transaksi Nested JSON
 └── theme/
-    └── variables.scss         # Variabel Tema SCSS & Dark Mode Styling
+    └── variables.scss         # Variabel Warna SCSS & Dark Mode Styling
 ```
 
 ---
 
-## Cara Menjalankan Proyek di Lokal
+## 🛠️ Teknologi & Stack
 
-### Prasyarat:
-- Node.js (v22 atau lebih baru)
-- npm
-- Ionic CLI (`npm install -g @ionic/cli`)
+- **Frontend Core**: Ionic Framework (Angular Integration)
+- **Programming Languages**: TypeScript, HTML5, SCSS
+- **State & Storage**: Angular Services (`@Injectable`), LocalStorage API, Dexie.js (IndexedDB)
+- **Native & Hardware**: Capacitor Camera API (`@capacitor/camera`)
+- **PWA & Offline**: Angular Service Worker (`ngsw-worker.js`), `manifest.webmanifest`
+- **Maps Library**: Leaflet Maps (`leaflet`)
+- **Backend Communication**: REST API (PHP, MySQL) via Angular `HttpClient`
+- **Routing**: Angular Router with Route Parameters (`:id`) and Lazy Loading
 
-### Langkah-langkah:
+---
 
+## ⚙️ Cara Menjalankan Proyek
+
+### Mode Development (Lokal):
 1. **Clone Repository**:
    ```bash
-   git clone https://github.com/ZKFZ-in/KoperasiHitam-HMP-UTS
+   git clone https://github.com/ZKFZ-in/KoperasiHitam-HMP-UTS.git
    cd KoperasiHitam-HMP-UTS
    ```
-
 2. **Install Dependensi**:
    ```bash
    npm install
    ```
-
 3. **Jalankan Aplikasi**:
    ```bash
    ionic serve
    ```
-
 4. Buka browser dan akses alamat: `http://localhost:8100`
 
----
-
-## Pengembangan Fitur UAS
-
-1. **Integrasi REST API (PHP & MySQL)**: Seluruh data produk dan transaksi dikonsumsi dari web service PHP & MySQL dengan indikator loading (`LoadingController`) dan pesan error (`ToastController`).
-2. **Penanganan Nested JSON**: Endpoint `transaksi_nested.php?id={id}` mengembalikan struktur JSON bersarang (detail transaksi, objek `pelanggan`, dan array `items` berisi objek `produk`) yang dipetakan ke interface TypeScript `TransaksiDetail`.
-3. **CRUD Produk via API**: Tambah, ubah, dan hapus produk langsung tersimpan ke database MySQL di server.
-4. **Local Storage**: Menyimpan preferensi tema gelap/terang (`pref_dark_mode`), keranjang yang belum checkout (`keranjang_belum_checkout`), sesi login kasir (`app_username`), dan profil toko (`profile_toko`).
-5. **Camera Handling**: Mengambil foto produk baru langsung dari kamera menggunakan `@capacitor/camera` & `@ionic/pwa-elements`, mengunggah Base64 ke server (`upload_image.php`), serta menangani penolakan izin akses kamera.
-6. **Mode Offline dengan IndexedDB (Dexie.js)**: Menyimpan cache daftar produk ke IndexedDB (`SimobileDatabase`) saat online, menampilkannya saat internet terputus, dan melakukan sinkronisasi otomatis ketika koneksi internet kembali menyala.
-7. **Progressive Web App (PWA)**: Mendukung instalasi ke Home Screen (`manifest.webmanifest`, custom app icons, splash screen, `@angular/service-worker`) beserta halaman fallback saat dibuka dalam keadaan offline total.
-8. **Peta Cabang dengan Leaflet**: Menampilkan 3 lokasi cabang Toko Makmur Jaya secara interaktif beserta popup informasi nama cabang, alamat, dan jam operasional.
-
----
-
-## Konfigurasi Backend & Endpoint API
-
-Backend menggunakan **PHP & MySQL** yang di-hosting pada server kelas UBAYA (`ubaya.fun`).
-
-### Base URL Konfigurasi
-Dikonfigurasi pada `src/environments/environment.ts` dan `src/environments/environment.prod.ts`:
-```ts
-export const environment = {
-  production: true,
-  apiUrl: 'https://ubaya.fun/hybrid/160424014'
-};
-```
-
-### Kredensial & Setup Backend (Server Kelas)
-- **Host SFTP**: `103.16.116.155` (Port `22`)
-- **Direktori API**: `/var/www/html/hybrid/160424014/` (pastikan terdapat folder `images/` dengan permission `chmod 777` untuk penyimpanan foto kamera)
-- **Database MySQL**: `hybrid_160424014` pada `localhost` (`http://ubaya.cloud/phpmyadmin`)
-
-### Daftar Endpoint REST API
-| Endpoint | Method | Fungsi |
-| :--- | :---: | :--- |
-| `/produk.php` | `GET` | Mengambil seluruh daftar produk |
-| `/produk_detail.php?id={id}` | `GET` | Mengambil detail satu produk berdasarkan ID |
-| `/produk_tambah.php` | `POST` | Menambahkan produk baru ke database |
-| `/produk_ubah.php` | `POST` | Mengubah data produk di database |
-| `/produk_hapus.php` | `POST` | Menghapus produk dari database (`x-www-form-urlencoded`) |
-| `/upload_image.php` | `POST` | Mengunggah foto Base64 dari kamera ke folder `/images/` |
-| `/transaksi.php` | `GET` | Mengambil daftar riwayat transaksi |
-| `/transaksi_nested.php?id={id}` | `GET` | Mengambil detail transaksi (Nested JSON: pelanggan + array item produk) |
-| `/transaksi_baru.php` | `POST` | Menyimpan transaksi checkout baru & mengurangi stok produk di server |
-
----
-
-## Mode Production PWA (Wajib untuk uji Service Worker & Install App)
-1. Build aplikasi production:
+### Mode Production PWA (Service Worker & Install App):
+1. **Build Aplikasi Production**:
    ```bash
    npx ng build --configuration production
    ```
-2. Hasil build berada di folder www/ (sudah dilengkapi ngsw-worker.js, manifest.webmanifest, offline.html, dan ikon aplikasi).
-3. Jalankan folder www/ melalui web server lokal (misal npx http-server www -p 8080 atau upload ke pwa160424058.ubaya.fun).
+   *(Hasil kompilasi akhir berada di folder `www/` lengkap dengan `ngsw-worker.js`, `manifest.webmanifest`, dan assets PWA).*
 
-Menguji Mode Offline & Auto-Sync saat Demo:
-1. Buka aplikasi di tab Produk saat online (data otomatis tersimpan ke IndexedDB SimobileDB).
-2. Buka DevTools (F12) -> tab Network -> ubah throttling menjadi Offline.
-3. Muat ulang / buka tab Produk: aplikasi tetap menampilkan daftar produk terakhir dari IndexedDB beserta banner pemberitahuan Mode Offline.
-4. Kembalikan Network ke No throttling (Online): aplikasi otomatis melakukan sinkronisasi ulang ke server dan menampilkan pesan sukses sinkronisasi.
+2. **Menjalankan Folder `www/`**:
+   - **Local Web Server**:
+     ```bash
+     npx http-server www -p 8080
+     ```
+     Buka browser di `http://localhost:8080`.
+   - **Server Ubaya (Live PWA)**:
+     [https://pwa160424014.ubaya.fun](https://pwa160424029.ubaya.fun)
+
+---
+
+## 🧪 Panduan Pengujian Mode Offline & Auto-Sync (Demo UAS)
+
+Berikut adalah skenario pengujian **IndexedDB** dan **PWA Service Worker** saat sesi demonstrasi UAS di depan dosen penguji:
+
+1. **Langkah 1: Inisialisasi Cache (Kondisi Online)**:
+   - Buka aplikasi dan navigasi ke tab **Produk** saat koneksi terhubung (*online*).
+   - Data produk dari REST API server secara otomatis tersimpan ke dalam database lokal **IndexedDB** (`SimobileDatabase`).
+
+2. **Langkah 2: Aktifkan Mode Offline**:
+   - Buka **DevTools** (`F12`) di browser.
+   - Pilih tab **Network** ➔ ubah dropdown throttling dari **No throttling** menjadi **Offline**.
+
+3. **Langkah 3: Verifikasi Pembacaan Offline (IndexedDB)**:
+   - Muat ulang (*refresh*) halaman atau navigasi ke tab **Produk**.
+   - **Hasil**: Aplikasi tetap dapat menampilkan daftar produk dari **IndexedDB** tanpa terjadi error, disertai banner pemberitahuan status **Mode Offline**.
+
+4. **Langkah 4: Auto-Sync Saat Kembali Online**:
+   - Kembalikan status koneksi pada tab Network ke **No throttling (Online)**.
+   - **Hasil**: Aplikasi secara otomatis mendeteksi koneksi terhubung kembali, melakukan pembaruan data (*auto-sync*) ke server backend, dan menampilkan pesan sukses sinkronisasi.
