@@ -11,7 +11,7 @@
 - **Klien / Studi Kasus**: Toko Makmur Jaya (Bu Marni)
 - **Teknologi**: Ionic Framework, Angular (TypeScript, SCSS, HTML5), Dexie.js (IndexedDB), Leaflet Maps, Capacitor Camera, PWA
 - **Repository Git**: [KoperasiHitam-HMP-UTS](https://github.com/ZKFZ-in/KoperasiHitam-HMP-UTS)
-- **Tautan Live PWA**: [https://pwa160424014.ubaya.fun](https://pwa160424029.ubaya.fun)
+- **Tautan Live PWA**: [https://pwa160424029.ubaya.fun](https://pwa160424029.ubaya.fun)
 
 ---
 
@@ -118,7 +118,7 @@ src/
      ```
      Buka browser di `http://localhost:8080`.
    - **Server Ubaya (Live PWA)**:
-     [https://pwa160424014.ubaya.fun](https://pwa160424029.ubaya.fun)
+     [https://pwa160424029.ubaya.fun](https://pwa160424029.ubaya.fun)
 
 ---
 
