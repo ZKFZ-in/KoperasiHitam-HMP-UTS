@@ -98,12 +98,27 @@ export class CartService {
   }
 
   private muatDariStorage() {
+    const teks = localStorage.getItem(KUNCI_KERANJANG);
+    if (!teks) {
+      this.items = [];
+      return;
+    }
+
     try {
-      const teks = localStorage.getItem(KUNCI_KERANJANG);
-      if (!teks) { return; }
       const data = JSON.parse(teks);
       if (Array.isArray(data)) {
-        this.items = data.filter(i => i && i.produk && typeof i.produk.id === 'number' && typeof i.jumlah === 'number');
+        this.items = data
+          .filter(i => i && i.produk && i.produk.id != null)
+          .map(i => ({
+            produk: {
+              ...i.produk,
+              id: Number(i.produk.id),
+              stok: Number(i.produk.stok),
+              hargaBeli: Number(i.produk.hargaBeli),
+              hargaJual: Number(i.produk.hargaJual)
+            },
+            jumlah: Number(i.jumlah)
+          }));
       }
     } catch {
       this.items = [];

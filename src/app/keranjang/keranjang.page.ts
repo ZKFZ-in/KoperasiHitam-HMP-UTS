@@ -36,7 +36,8 @@ export class KeranjangPage implements OnInit {
   }
 
   refreshCart() { 
-    this.cartItems = this.cartService.getCart(); 
+    this.cartItems = this.cartService.getCart();
+    this.cdr.markForCheck();
   }
 
   get totalBelanja(): number {
